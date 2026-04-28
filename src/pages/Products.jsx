@@ -94,8 +94,22 @@ const Products = () => {
         ) : (
           filteredProducts.map(product => (
             <div key={product.id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition duration-300 overflow-hidden">
-              <div className="h-48 bg-gray-200 flex items-center justify-center">
-                <span className="text-gray-500">Product Image</span>
+              <div className="h-48 bg-gray-200 overflow-hidden">
+                {product.image ? (
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=300&h=300&fit=crop';
+                    }}
+                  />
+                ) : (
+                  <div className="h-full w-full flex items-center justify-center text-gray-500">
+                    Hình ảnh sản phẩm
+                  </div>
+                )}
               </div>
               <div className="p-4">
                 <Link to={`/products/${product.id}`}>
@@ -103,7 +117,7 @@ const Products = () => {
                 </Link>
                 <p className="text-gray-600 text-sm mb-2 line-clamp-2">{product.description}</p>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-2xl font-bold text-green-600">${product.price}</span>
+                  <span className="text-2xl font-bold text-green-600">{product.price?.toLocaleString('vi-VN')}₫</span>
                   <span className="text-sm text-gray-500">Qty: {product.quantity}</span>
                 </div>
                 {product.Category && (

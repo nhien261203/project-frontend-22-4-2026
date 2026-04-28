@@ -152,7 +152,10 @@ const Home = () => {
                     <h3 className="text-lg font-semibold mb-2">{product.name}</h3>
                     <div className="flex items-center mb-2">
                       {[...Array(5)].map((_, i) => (
-                        <FaStar key={i} className={`text-sm ${i < 4 ? 'text-yellow-400' : 'text-gray-300'}`} />
+                        <FaStar
+                          key={i}
+                          className={`text-sm ${i < Math.round(product.rating || 4) ? 'text-yellow-400' : 'text-gray-300'}`}
+                        />
                       ))}
                     </div>
                     <p className="text-2xl font-bold text-green-600 mb-3">{product.price?.toLocaleString()}₫</p>
@@ -182,7 +185,7 @@ const Home = () => {
               <div className="p-6">
                 <h3 className="text-2xl font-semibold mb-2">Dành cho chó</h3>
                 <p className="text-gray-600 mb-4">Thức ăn, phụ kiện và chăm sóc cho chó cưng</p>
-                <Link to="/products?category=dog" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                <Link to="/categories" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
                   Khám phá
                 </Link>
               </div>
@@ -192,7 +195,7 @@ const Home = () => {
               <div className="p-6">
                 <h3 className="text-2xl font-semibold mb-2">Dành cho mèo</h3>
                 <p className="text-gray-600 mb-4">Thức ăn, phụ kiện và chăm sóc cho mèo yêu</p>
-                <Link to="/products?category=cat" className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                <Link to="/categories" className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
                   Khám phá
                 </Link>
               </div>
@@ -225,11 +228,17 @@ const Home = () => {
                 <div key={post.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
                   <img src={post.image || 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=400&h=250&fit=crop'} alt={post.title} className="w-full h-48 object-cover" />
                   <div className="p-4">
-                    <p className="text-sm text-gray-500 mb-2">{new Date(post.createdAt).toLocaleDateString('vi-VN')}</p>
+                    <p className="text-sm text-gray-500 mb-2">
+                      {(post.date || post.createdAt)
+                        ? new Date(post.date || post.createdAt).toLocaleDateString('vi-VN')
+                        : 'Không có ngày'}
+                    </p>
                     <h3 className="text-lg font-semibold mb-3 hover:text-blue-600 transition duration-300">
                       <Link to={`/blog/${post.id}`}>{post.title}</Link>
                     </h3>
-                    <p className="text-gray-600 mb-4">{post.excerpt}</p>
+                    <p className="text-gray-600 mb-4">
+                      {post.excerpt || post.description || 'Xem thêm thông tin thú vị về chăm sóc thú cưng.'}
+                    </p>
                     <Link to={`/blog/${post.id}`} className="text-blue-600 hover:text-blue-800 font-medium">
                       Đọc thêm →
                     </Link>
